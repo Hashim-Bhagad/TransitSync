@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Route Schedule - TransitSync</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#acbfff",
+                      "on-surface": "#191b23",
+                      "inverse-on-surface": "#f0f0fb",
+                      "tertiary": "#943700",
+                      "on-tertiary-container": "#ffede6",
+                      "on-primary": "#ffffff",
+                      "tertiary-container": "#bc4800",
+                      "on-secondary-fixed-variant": "#31447b",
+                      "secondary-fixed": "#dbe1ff",
+                      "primary": "#004ac6",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#ffdbcd",
+                      "on-primary-container": "#eeefff",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#2e3039",
+                      "outline": "#737686",
+                      "on-secondary-container": "#394c84",
+                      "on-primary-fixed": "#00174b",
+                      "surface-container": "#ededf9",
+                      "background": "#faf8ff",
+                      "surface-container-highest": "#e1e2ed",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f3f3fe",
+                      "outline-variant": "#c3c6d7",
+                      "on-background": "#191b23",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "surface-container-high": "#e7e7f3",
+                      "surface-tint": "#0053db",
+                      "on-tertiary-fixed": "#360f00",
+                      "on-surface-variant": "#434655",
+                      "surface-dim": "#d9d9e5",
+                      "surface": "#faf8ff",
+                      "primary-fixed": "#dbe1ff",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "secondary": "#495c95",
+                      "inverse-primary": "#b4c5ff",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-secondary-fixed": "#00174b",
+                      "surface-bright": "#faf8ff",
+                      "surface-variant": "#e1e2ed",
+                      "primary-container": "#2563eb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Inter"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-[#faf8ff] sticky top-0 z-50 flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-blue-600 hover:bg-blue-50 transition-colors p-2 rounded-full active:scale-95 transition-transform" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-['Inter'] tracking-tight font-bold text-on-surface text-xl">Route Schedule</h1>
+</div>
+<button class="material-symbols-outlined text-blue-600 hover:bg-blue-50 transition-colors p-2 rounded-full active:scale-95 transition-transform" data-icon="star">star</button>
+</header>
+<main class="px-6 py-4 max-w-4xl mx-auto space-y-8">
+<!-- Hero Route Selection Bento Segment -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="md:col-span-2 bg-gradient-to-br from-primary to-primary-container p-8 rounded-[2rem] text-on-primary shadow-lg overflow-hidden relative group">
+<div class="relative z-10">
+<span class="font-label text-sm uppercase tracking-[0.2em] opacity-80">Current Service</span>
+<div class="flex items-center gap-4 mt-2">
+<h2 class="text-4xl md:text-5xl font-black tracking-tighter">202 - Central Express</h2>
+<span class="material-symbols-outlined text-3xl opacity-50 group-hover:translate-x-1 transition-transform cursor-pointer" data-icon="expand_more">expand_more</span>
+</div>
+<div class="mt-6 flex flex-wrap gap-3">
+<span class="bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="directions_bus">directions_bus</span>
+                            RAPID TRANSIT
+                        </span>
+<span class="bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="wifi">wifi</span>
+                            WIFI ENABLED
+                        </span>
+</div>
+</div>
+<div class="absolute -right-12 -bottom-12 opacity-10 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[200px]" data-icon="alt_route">alt_route</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] flex flex-col justify-between shadow-sm border border-outline-variant/10">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-bold">Next Departure</span>
+<div class="mt-4">
+<div class="flex items-baseline gap-1">
+<span class="text-5xl font-black tracking-tight text-primary">08</span>
+<span class="text-xl font-bold text-on-surface-variant uppercase tracking-tighter">MIN</span>
+</div>
+<p class="text-sm text-on-surface-variant mt-1 font-medium">Platform 4 • Southbound</p>
+</div>
+<button class="mt-6 w-full py-3 bg-surface-container-high text-primary font-bold rounded-xl hover:bg-primary hover:text-on-primary transition-all active:scale-95">
+                    View Live Map
+                </button>
+</div>
+</section>
+<!-- Search & Filter Cluster -->
+<div class="flex items-center gap-4">
+<div class="flex-1 bg-surface-container-highest rounded-2xl flex items-center px-5 h-14 group focus-within:ring-2 ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-3" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-on-surface font-medium placeholder:text-on-surface-variant/60" placeholder="Search stops on this route..." type="text"/>
+</div>
+<button class="bg-surface-container-high h-14 w-14 rounded-2xl flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</div>
+<!-- Vertical Schedule Timeline -->
+<section class="space-y-4">
+<h3 class="text-on-surface-variant font-bold text-xs uppercase tracking-[0.2em] px-2">Upcoming Stops</h3>
+<div class="relative space-y-2">
+<!-- Timeline Thread -->
+<div class="absolute left-10 top-0 bottom-0 w-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-[35%] bg-primary shadow-[0_0_12px_rgba(0,74,198,0.4)]"></div>
+</div>
+<!-- Stop Item 1 (Completed) -->
+<div class="relative flex items-center gap-6 p-4 rounded-3xl bg-surface-container-low/50 group transition-all opacity-60 grayscale">
+<div class="w-12 flex justify-center z-10">
+<div class="w-4 h-4 rounded-full bg-primary ring-4 ring-white"></div>
+</div>
+<div class="flex-1 flex justify-between items-center">
+<div>
+<h4 class="font-bold text-on-surface">Central Terminal</h4>
+<p class="text-sm font-medium">South Portal • Bay A</p>
+</div>
+<div class="text-right">
+<p class="text-lg font-black tracking-tight">10:05 AM</p>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded">Departed</span>
+</div>
+</div>
+</div>
+<!-- Stop Item 2 (Active/Next) -->
+<div class="relative flex items-center gap-6 p-6 rounded-[2rem] bg-surface-container-lowest shadow-[0_12px_32px_rgba(25,27,35,0.06)] ring-2 ring-primary/5 z-20 transform scale-[1.02]">
+<div class="w-12 flex justify-center z-10">
+<div class="w-6 h-6 rounded-full bg-primary ring-8 ring-blue-50 shadow-[0_0_20px_rgba(0,74,198,0.3)] flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-white"></span>
+</div>
+</div>
+<div class="flex-1 flex justify-between items-center">
+<div>
+<h4 class="text-xl font-extrabold text-on-surface tracking-tight">North Station</h4>
+<p class="text-sm font-medium text-on-surface-variant">Arrival in 4 mins</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-black tracking-tight text-primary">10:15 AM</p>
+<span class="text-[11px] font-black uppercase text-green-600 tracking-wider">On Time</span>
+</div>
+</div>
+</div>
+<!-- Stop Item 3 -->
+<div class="relative flex items-center gap-6 p-4 rounded-3xl bg-surface-container-low hover:bg-surface-container-highest transition-all group">
+<div class="w-12 flex justify-center z-10">
+<div class="w-4 h-4 rounded-full bg-surface-container-highest ring-4 ring-white group-hover:bg-primary/40 transition-colors"></div>
+</div>
+<div class="flex-1 flex justify-between items-center">
+<div>
+<h4 class="font-bold text-on-surface">Bridge Street</h4>
+<p class="text-sm font-medium text-on-surface-variant">East River Crossing</p>
+</div>
+<div class="text-right">
+<p class="text-lg font-black tracking-tight">10:28 AM</p>
+<span class="text-[11px] font-black uppercase text-tertiary tracking-wider">2 Min Delay</span>
+</div>
+</div>
+</div>
+<!-- Stop Item 4 -->
+<div class="relative flex items-center gap-6 p-4 rounded-3xl bg-surface-container-low hover:bg-surface-container-highest transition-all group">
+<div class="w-12 flex justify-center z-10">
+<div class="w-4 h-4 rounded-full bg-surface-container-highest ring-4 ring-white group-hover:bg-primary/40 transition-colors"></div>
+</div>
+<div class="flex-1 flex justify-between items-center">
+<div>
+<h4 class="font-bold text-on-surface">Exchange Square</h4>
+<p class="text-sm font-medium text-on-surface-variant">Financial District</p>
+</div>
+<div class="text-right">
+<p class="text-lg font-black tracking-tight text-on-surface-variant">10:42 AM</p>
+<span class="text-[11px] font-black uppercase text-green-600 tracking-wider">On Time</span>
+</div>
+</div>
+</div>
+<!-- Stop Item 5 -->
+<div class="relative flex items-center gap-6 p-4 rounded-3xl bg-surface-container-low hover:bg-surface-container-highest transition-all group">
+<div class="w-12 flex justify-center z-10">
+<div class="w-4 h-4 rounded-full bg-surface-container-highest ring-4 ring-white group-hover:bg-primary/40 transition-colors"></div>
+</div>
+<div class="flex-1 flex justify-between items-center">
+<div>
+<h4 class="font-bold text-on-surface">Waterfront Plaza</h4>
+<p class="text-sm font-medium text-on-surface-variant">End of Route</p>
+</div>
+<div class="text-right">
+<p class="text-lg font-black tracking-tight text-on-surface-variant">10:55 AM</p>
+<span class="text-[11px] font-black uppercase text-green-600 tracking-wider">On Time</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Service Information Card -->
+<section class="bg-surface-container-low rounded-[2.5rem] p-8 overflow-hidden relative">
+<div class="flex items-start justify-between relative z-10">
+<div class="max-w-[70%]">
+<h3 class="text-2xl font-black tracking-tight mb-2">Service Alerts</h3>
+<p class="text-on-surface-variant leading-relaxed">System-wide maintenance scheduled for tomorrow morning. Central Express routes may experience minor re-routing between 02:00 AM and 04:00 AM.</p>
+</div>
+<div class="bg-tertiary/10 p-4 rounded-2xl">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="report">report</span>
+</div>
+</div>
+<div class="mt-8 flex gap-4 relative z-10">
+<button class="px-6 py-3 bg-on-surface text-white font-bold rounded-xl text-sm active:scale-95 transition-transform">Detailed Report</button>
+<button class="px-6 py-3 border border-outline-variant text-on-surface font-bold rounded-xl text-sm active:scale-95 transition-transform">Dismiss</button>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -right-8 -bottom-8 w-48 h-48 bg-primary/5 rounded-full blur-3xl"></div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-white/85 backdrop-blur-xl shadow-[0_-12px_32px_rgba(25,27,35,0.06)] rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-600 transition-all duration-200 active:scale-90 px-5 py-1.5" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="map">map</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-100 text-blue-700 rounded-2xl px-5 py-1.5 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="departure_board">departure_board</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">Schedules</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-600 transition-all duration-200 active:scale-90 px-5 py-1.5" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="notifications">notifications</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-600 transition-all duration-200 active:scale-90 px-5 py-1.5" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="person">person</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

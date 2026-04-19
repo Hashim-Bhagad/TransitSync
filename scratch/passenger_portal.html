@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TransitPulse Passenger Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#003ea8",
+                        "inverse-surface": "#2e3039",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#acbfff",
+                        "on-primary-fixed": "#00174b",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-container-highest": "#e1e2ed",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-container": "#ffede6",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-high": "#e7e7f3",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "tertiary-container": "#bc4800",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "background": "#faf8ff",
+                        "on-secondary-container": "#394c84",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#943700",
+                        "on-surface-variant": "#434655",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed": "#360f00",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#b4c5ff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#00174b",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container": "#ededf9",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f0f0fb",
+                        "on-secondary-fixed-variant": "#31447b",
+                        "surface-container-low": "#f3f3fe",
+                        "surface-bright": "#faf8ff",
+                        "on-surface": "#191b23",
+                        "surface-dim": "#d9d9e5",
+                        "on-background": "#191b23",
+                        "secondary": "#495c95",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface": "#faf8ff",
+                        "surface-variant": "#e1e2ed",
+                        "primary-container": "#2563eb",
+                        "primary": "#004ac6",
+                        "outline": "#737686",
+                        "secondary-fixed-dim": "#b4c5ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-gradient-overlay {
+            background: linear-gradient(to bottom, rgba(250, 248, 255, 0.4) 0%, rgba(250, 248, 255, 0) 20%, rgba(250, 248, 255, 0) 80%, rgba(250, 248, 255, 0.6) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background overflow-hidden">
+<!-- 1. Map-centric view -->
+<div class="fixed inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="Modern dark-themed digital city map with glowing blue transit routes and subtle street outlines in a minimalist urban layout" data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO54sjpIfP060ua4yeCla8LDl8q6imlo3p5a9SUGy88a8f-SAqqs5F0mTzIQbjeO5GyUJI74p476Qh-TPAv-YbZ_cFzbdUKQ2mQwEFpx-0Sor7vUX0EamT8DDrMMGJmGeIy2fyshaz2hwEc-fa9fuAMaLJG-VbAjlXz0rsYeJSy6afKFT-NJ3i2aS1FVpf9QuIcdxkdpmhOGMig6kOcq8orOiTYGyl5A-B-v6KugUoNpX1NlKwZt9VzPaIW35Pvy_ySOLKaqAuLHfl"/>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+</div>
+<!-- 2. Floating Search Bar (TopAppBar Implementation) -->
+<header class="fixed top-0 left-0 right-0 z-50 max-w-lg mx-auto flex items-center justify-between px-4 h-14 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md rounded-2xl mx-4 mt-4 shadow-xl shadow-blue-900/10">
+<div class="flex items-center gap-3 flex-1">
+<button class="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 transition-transform active:scale-95 rounded-full">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="flex-1 text-slate-500 font-inter tracking-tight font-medium">
+                Where to?
+            </div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400" data-icon="search">search</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-white">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a smiling passenger in urban attire with soft natural lighting for a user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAitm2aUCKj90QEQaNn3eAcctVU_j5RGQOwqGISgTJNfn5pJOQuVz4Wx-JplUCe2YFNoHfsVMc197qy2tXK2Wz8PCydVvb4H5Dq9Ym0i98C_TFevTAUu461JfZ6C5WPCoQePjB3Pm5mJgxRDJV2uQ9gP7zGpahqmgCGo6rqd6Z4cELq6MehO-i2Nspko2zGS_9Uiv3qzeesgLE1lajhckyhc9tmX4_ZKXTswhdW254hVmmQPaUJ8aeHeDIwI5tE4J6bATtcuGMO_d9W"/>
+</div>
+</div>
+</header>
+<!-- 3. Floating Action Button -->
+<div class="fixed bottom-[320px] right-6 z-40">
+<button class="w-14 h-14 bg-surface-container-lowest text-primary rounded-full shadow-2xl flex items-center justify-center transition-transform active:scale-90 border border-outline-variant/10">
+<span class="material-symbols-outlined" data-icon="my_location" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+</div>
+<!-- 4. Bottom Sheet (Nearby Buses) -->
+<main class="fixed bottom-0 left-0 right-0 z-50 max-w-lg mx-auto bg-white/95 backdrop-blur-lg rounded-t-[2.5rem] shadow-[0_-8px_40px_rgba(0,42,150,0.08)] transition-all duration-500 pb-10">
+<!-- Drag Handle -->
+<div class="flex justify-center pt-3 pb-5">
+<div class="w-12 h-1.5 bg-surface-container-highest rounded-full"></div>
+</div>
+<div class="px-6 space-y-6">
+<header class="flex justify-between items-end">
+<div>
+<h2 class="text-on-surface font-bold text-2xl tracking-tight">Nearby Buses</h2>
+<p class="text-on-surface-variant text-sm font-medium">At your current location</p>
+</div>
+<button class="text-primary font-bold text-sm bg-primary-fixed/30 px-4 py-2 rounded-xl">View all</button>
+</header>
+<!-- Bus List - Editorial Layout -->
+<div class="space-y-4 pb-16">
+<!-- Bus Item 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-[2rem] flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 bg-primary text-on-primary rounded-2xl flex flex-col items-center justify-center shadow-lg shadow-primary/20">
+<span class="text-xl font-black tracking-tighter leading-none">202</span>
+</div>
+<div>
+<h3 class="text-on-surface font-bold text-lg leading-tight">Central Station</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="flex items-center gap-1.5 bg-green-50 text-green-700 text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                                    Seats available
+                                </span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-3xl font-black text-primary leading-none tracking-tight">3</div>
+<div class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mt-1">MIN</div>
+</div>
+</div>
+<!-- Bus Item 2 -->
+<div class="bg-surface-container-low/50 p-5 rounded-[2rem] flex items-center justify-between">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 bg-on-primary-fixed-variant text-on-primary rounded-2xl flex flex-col items-center justify-center">
+<span class="text-xl font-black tracking-tighter leading-none">M15</span>
+</div>
+<div>
+<h3 class="text-on-surface font-bold text-lg leading-tight">Waterfront North</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="flex items-center gap-1.5 bg-orange-50 text-orange-700 text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span>
+                                    Moderately Full
+                                </span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-3xl font-black text-slate-700 leading-none tracking-tight">8</div>
+<div class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mt-1">MIN</div>
+</div>
+</div>
+<!-- Bus Item 3 -->
+<div class="bg-surface-container-low/50 p-5 rounded-[2rem] flex items-center justify-between">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 bg-secondary text-on-primary rounded-2xl flex flex-col items-center justify-center">
+<span class="text-xl font-black tracking-tighter leading-none">B35</span>
+</div>
+<div>
+<h3 class="text-on-surface font-bold text-lg leading-tight">Sunset Park</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="flex items-center gap-1.5 bg-green-50 text-green-700 text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+                                    Plenty of Space
+                                </span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-3xl font-black text-slate-700 leading-none tracking-tight">14</div>
+<div class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mt-1">MIN</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Shared Components logic) -->
+<nav class="fixed bottom-0 left-0 w-full z-[60] flex justify-around items-center px-4 pb-6 pt-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.04)]">
+<!-- Explore Tab -->
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-blue-500 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="text-[10px] uppercase font-bold tracking-wider mt-1">Explore</span>
+</button>
+<!-- Go Tab (Active) -->
+<button class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-2xl px-5 py-1.5 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="directions_bus" style="font-variation-settings: 'FILL' 1;">directions_bus</span>
+<span class="text-[10px] uppercase font-bold tracking-wider mt-1">Go</span>
+</button>
+<!-- Saved Tab -->
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-blue-500 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+<span class="text-[10px] uppercase font-bold tracking-wider mt-1">Saved</span>
+</button>
+<!-- Alerts Tab -->
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-blue-500 active:scale-90 duration-200 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="text-[10px] uppercase font-bold tracking-wider mt-1">Alerts</span>
+<span class="absolute top-0 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</nav>
+</body></html>

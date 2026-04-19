@@ -1,0 +1,131 @@
+.route-hero-card {
+    background: var(--color-primary);
+    border-radius: 1.5rem;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    color: var(--color-on-primary);
+    box-shadow: 0 10px 25px rgba(0, 74, 198, 0.15);
+}
+
+.route-hero-card-content {
+    position: relative;
+    z-index: 10;
+}
+
+.timeline-container {
+    position: relative;
+    padding-left: 24px;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 31px;
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background-color: var(--color-surface-container-highest);
+    border-radius: 999px;
+}
+
+.timeline-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 35%;
+    background-color: var(--color-primary);
+    border-radius: 999px;
+}
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 1.5rem;
+    transition: all 0.2s ease;
+    margin-bottom: 8px;
+    background-color: var(--color-surface-container-lowest);
+    border: 1px solid var(--color-glass-border);
+}
+
+.timeline-item.active {
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transform: scale(1.02);
+    z-index: 10;
+}
+
+.timeline-item.completed {
+    opacity: 0.8;
+}
+
+.timeline-dot-wrapper {
+    width: 16px;
+    display: flex;
+    justify-content: center;
+    z-index: 10;
+    margin-top: 4px;
+}
+
+.timeline-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-surface-container-highest);
+    border: 2px solid white;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.timeline-item.active .timeline-dot {
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-primary);
+    border: 3px solid var(--color-primary-fixed-dim);
+    box-shadow: 0 0 10px rgba(0, 74, 198, 0.3);
+}
+
+.timeline-item.completed .timeline-dot {
+    background-color: var(--color-primary);
+    border-color: white;
+}
+
+.chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--color-on-primary);
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-badge.on-time {
+    color: var(--color-green-700);
+    background-color: var(--color-green-50);
+}
+
+.status-badge.delayed {
+    color: var(--color-orange-700);
+    background-color: var(--color-orange-50);
+}
+
+.status-badge.departed {
+    color: var(--color-on-surface-variant);
+    background-color: var(--color-surface-container-highest);
+}
